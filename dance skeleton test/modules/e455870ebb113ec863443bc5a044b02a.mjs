@@ -1,6 +1,6 @@
-import {Q} from './85b33f53a8fc4048667a2694a5042450.mjs';
-import {need,same,sha,fetchBytes} from './9a793ebf85618c62d84c2b4d0ac9502b.mjs';
-import {validateRegistry,resolvePlaylist,chunkIndexForFrame} from './1d82423eb2d3ad9df70711487557912a.mjs';
+import {Q} from './85b33f53a8fc4048667a2694a5042450.mjs?v=1201-bcaef61d9e94';
+import {need,same,sha,fetchBytes} from '../stream/asset-bytes.mjs?v=1201-bcaef61d9e94';
+import {validateRegistry,resolvePlaylist,chunkIndexForFrame} from './1d82423eb2d3ad9df70711487557912a.mjs?v=1201-bcaef61d9e94';
 export {need,same,sha,fetchBytes,chunkIndexForFrame};
 export async function openSequence(entry,options={}){
  need(new Uint8Array(new Uint32Array([0x01020304]).buffer)[0]===4,'Little endian required');

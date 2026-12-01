@@ -1,6 +1,6 @@
-import{RollingGraphScheduler as Base,randomWord}from'./843d50cfb742b19b212929fd9783ba80.mjs';
-import{tempoMap,phraseGrid,mapBeatAt}from'./10975c65c11f38a3574143af6792115f.mjs';
-import{duration,elapsed,fraction,rate}from'./3d0aa4683021687c050661da4027451a.mjs';
+import{RollingGraphScheduler as Base,randomWord}from'./843d50cfb742b19b212929fd9783ba80.mjs?v=1201-bcaef61d9e94';
+import{tempoMap,phraseGrid,mapBeatAt}from'./10975c65c11f38a3574143af6792115f.mjs?v=1201-bcaef61d9e94';
+import{duration,elapsed,fraction,rate}from'./3d0aa4683021687c050661da4027451a.mjs?v=1201-bcaef61d9e94';
 const need=(v,m)=>{if(!v)throw Error(m)};
 export class MusicPhraseGraph extends Base{
  constructor(g,o){super(g,{seed:o.seed,allowReview:g.qualification==='ISOLATED_REVIEW_ROUTE'});need(o.qualification.style===o.style&&g.id===o.qualification.formalGraph,'STYLE_GRAPH_QUALIFICATION');need(Number.isFinite(o.musicBPM)&&o.musicBPM>=30&&o.musicBPM<=300,'BPM_INPUT_30_300');need(['native','reference-experiment','strict-tempo','rate-capped'].includes(o.mode),'STYLE_MODE');if(o.mode!=='native')need(Array.isArray(o.qualification.experimentalBPMRange)&&o.musicBPM>=o.qualification.experimentalBPMRange[0]&&o.musicBPM<=o.qualification.experimentalBPMRange[1],'BPM_OUTSIDE_SELECTED_ROUTE_RANGE:'+JSON.stringify(o.qualification.experimentalBPMRange));need(Number.isFinite(o.duration)&&Number.isFinite(o.musicOffset)&&o.musicOffset>=0&&o.musicOffset<o.duration,'AUDIO_OFFSET');need(Number.isFinite(o.toleranceBeats)&&o.toleranceBeats>=0&&o.toleranceBeats<=4,'TOLERANCE');this.options={...o};this.profiles=o.qualification.profiles;this.map=tempoMap({segments:[{startTime:0,bpm:o.musicBPM}],beatOffset:o.beatOffset,musicOffset:o.musicOffset});this.phraseGrid=phraseGrid(o);this.reset();}

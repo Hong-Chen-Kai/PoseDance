@@ -1,4 +1,4 @@
-﻿import*as base from'./26e8541b76887a2867cd4080769b4fcd.mjs';import{LOW_QUALIFICATION as L,SLOW_HUMAN,NORMAL_HUMAN}from'./9194b49ae5e6e8e419c9913002fa005a.mjs';import{PHASE_PROBE}from'./0e424419d5b4d918b5dc3779855cfca2.mjs';
+﻿import*as base from'./26e8541b76887a2867cd4080769b4fcd.mjs?v=1201-bcaef61d9e94';import{LOW_QUALIFICATION as L,SLOW_HUMAN,NORMAL_HUMAN}from'./9194b49ae5e6e8e419c9913002fa005a.mjs?v=1201-bcaef61d9e94';import{PHASE_PROBE}from'./0e424419d5b4d918b5dc3779855cfca2.mjs?v=1201-bcaef61d9e94';
 export const VERSION='house-qualified-audio-time-v4.0.0';export const{beatAt,beatGrid,beatTime,validateQualification}=base;
 const need=(v,m)=>{if(!v)throw Error(m)},canon=x=>JSON.stringify(x);
 export function validateLowQualification(q,g,poolHash){need(canon(q)===canon(L),'LOW_QUALIFICATION_VERSION_MISMATCH');need(g.id===L.routeId&&poolHash===L.poolManifestSHA,'LOW_ROUTE_BINDING_MISMATCH');need(SLOW_HUMAN.status==='BPM3_HOUSE_DIRECT_SLOW_HUMAN_ACCEPTED'&&SLOW_HUMAN.conditions.every(x=>L.allowedMusicBPMs.includes(x.musicBPM)&&x.phraseNaturalness==='可接受'&&x.seamAndReturnNaturalness==='可接受'&&x.slowSongFit==='可接受'),'LOW_HUMAN_EVIDENCE_REQUIRED');return q;}

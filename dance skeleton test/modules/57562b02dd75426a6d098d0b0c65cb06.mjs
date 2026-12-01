@@ -1,5 +1,5 @@
 ﻿// Graph邊界插值雙樣本固定保留；沿用原Cache容量、pump、Worker、hash及釋放。
-import{PhysicalReuseCache}from'./e1aff59faf70fb5b8853ec6723189c0c.mjs';import{chunkIndexForFrame,viewChunk,need}from'./e455870ebb113ec863443bc5a044b02a.mjs';
+import{PhysicalReuseCache}from'./e1aff59faf70fb5b8853ec6723189c0c.mjs?v=1201-bcaef61d9e94';import{chunkIndexForFrame,viewChunk,need}from'./e455870ebb113ec863443bc5a044b02a.mjs?v=1201-bcaef61d9e94';
 const key=c=>[c.sha256,c.byte_length,c.physical_start,c.physical_count].join(':');const aborted=()=>Object.assign(new Error('Superseded graph pair'),{name:'AbortError'});
 export class GraphPairCache extends PhysicalReuseCache{
  setPair(left,right,future=[]){need(!this.disposed,'Cache disposed');const n=this.sequence.manifest.frame_count;for(const f of[left,right,...future])need(Number.isSafeInteger(f)&&f>=0&&f<n,'Frame range');const chunks=this.sequence.manifest.chunks,ci=chunkIndexForFrame(this.sequence,left),ri=chunkIndexForFrame(this.sequence,right),wanted=[...new Set([ci,ri,...future.map(f=>chunkIndexForFrame(this.sequence,f))])].slice(0,4);need(wanted.includes(ci)&&wanted.includes(ri),'PAIR_RETENTION');if(this.wanted.join(',')===wanted.join(',')){this.target=ci;return;}

@@ -1,5 +1,5 @@
 // 通用有限狀態循環定位。只有當前/下一個placement，不展開演出或累積路徑。
-import {power as acceptedPower,transform} from './980780225a1b56280c0b2eeae042e09c.mjs';
+import {power as acceptedPower,transform} from './980780225a1b56280c0b2eeae042e09c.mjs?v=1201-bcaef61d9e94';
 export {transform};
 export const canonical=x=>Array.isArray(x)?'['+x.map(canonical).join(',')+']':x&&typeof x==='object'?'{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}':JSON.stringify(x);
 const need=(v,m)=>{if(!v)throw Error(m);};

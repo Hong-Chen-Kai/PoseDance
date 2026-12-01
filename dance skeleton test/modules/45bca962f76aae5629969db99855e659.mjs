@@ -1,6 +1,6 @@
-import {viewChunk} from './e455870ebb113ec863443bc5a044b02a.mjs';
+import {viewChunk} from './e455870ebb113ec863443bc5a044b02a.mjs?v=1201-bcaef61d9e94';
 export function createWorkerDecoder(sequence){
- const worker=new Worker(new URL('./cac567bd3b957131b587297183302489.mjs',import.meta.url),{type:'module'});let disposed=false,job=null,id=0,readyResolve,readyReject;let totalJobs=0;const rows=[];
+ const worker=new Worker(new URL('./cac567bd3b957131b587297183302489.mjs?v=1201-bcaef61d9e94',import.meta.url),{type:'module'});let disposed=false,job=null,id=0,readyResolve,readyReject;let totalJobs=0;const rows=[];
  const ready=new Promise((r,j)=>{readyResolve=r;readyReject=j;});ready.catch(()=>{});
  worker.onmessage=({data})=>{if(disposed)return;if(data.type==='ready'){readyResolve();return;}if(!job||data.id!==job.id||data.index!==job.index)return;const j=job;job=null;rows.push({index:data.index,validationWallMs:data.validationWallMs,roundTripWallMs:performance.now()-j.start,bytes:j.bytes,status:data.type==='decoded'?'PASS':'FAIL'});totalJobs++;if(rows.length>128)rows.shift();if(data.type==='decoded')j.resolve(viewChunk(sequence,data.index,data.buffer));else j.reject(new Error(data.error));};
  worker.onerror=e=>{const error=new Error('Chunk validation Worker: '+e.message);readyReject(error);job?.reject(error);job=null;};worker.postMessage({type:'init',manifest:sequence.manifest});

@@ -1,5 +1,5 @@
-import {chunkIndexForFrame} from './1d82423eb2d3ad9df70711487557912a.mjs';
-import {fetchBytes,decodeChunk,need} from './e455870ebb113ec863443bc5a044b02a.mjs';
+import {chunkIndexForFrame} from './1d82423eb2d3ad9df70711487557912a.mjs?v=1201-bcaef61d9e94';
+import {fetchBytes,decodeChunk,need} from './e455870ebb113ec863443bc5a044b02a.mjs?v=1201-bcaef61d9e94';
 const aborted=()=>Object.assign(new Error('Superseded chunk request'),{name:'AbortError'});
 export class ChunkCache{
  constructor(sequence,{capacity=4,fetcher=fetch,timeoutMs=10000,onChange=()=>{},decode=decodeChunk,decoderStats=()=>({mode:'direct Node validation'}),decoderRecords=()=>[],disposeDecoder=()=>{}}={}){
@@ -35,6 +35,6 @@ export class ChunkCache{
  }
  retry(){this.errors.clear();this.pump();}
  async settled(){while(this.running)await this.running.task;}
- async verify(){const sequence=this.sequence;for(const [index,c] of this.cache){const {sha}=await import('./e455870ebb113ec863443bc5a044b02a.mjs');this.auditScratch+=c.buffer.byteLength;this.changed();try{need(await sha(c.buffer)===sequence.manifest.chunks[index].sha256,'Cached source mutated');}finally{this.auditScratch-=c.buffer.byteLength;this.changed();}}return true;}
+ async verify(){const sequence=this.sequence;for(const [index,c] of this.cache){const {sha}=await import('./e455870ebb113ec863443bc5a044b02a.mjs?v=1201-bcaef61d9e94');this.auditScratch+=c.buffer.byteLength;this.changed();try{need(await sha(c.buffer)===sequence.manifest.chunks[index].sha256,'Cached source mutated');}finally{this.auditScratch-=c.buffer.byteLength;this.changed();}}return true;}
  async dispose(){if(this.disposed){await this.running?.task;return;}this.disposed=true;this.controller?.abort();this.disposeDecoder();this.wanted=[];this.cache.clear();for(const ws of this.waiters.values())for(const w of ws)w.reject(aborted());this.waiters.clear();await this.running?.task;this.sequence=null;this.errors.clear();this.changed();}
 }

@@ -1,4 +1,4 @@
-import{RollingGraphScheduler as Base,randomWord}from'./f9808470cdcdcdc1b0feb60ce1ebcfb8.mjs';import{tempoMap,phraseGrid,mapBeatAt}from'./2df2a55dc30d3671e81efbb6963d58a8.mjs';import{CANDIDATE as Q,ROUTE}from'./e52cdd88bafae82a1231794c77498141.mjs';
+import{RollingGraphScheduler as Base,randomWord}from'./f9808470cdcdcdc1b0feb60ce1ebcfb8.mjs?v=1201-bcaef61d9e94';import{tempoMap,phraseGrid,mapBeatAt}from'./2df2a55dc30d3671e81efbb6963d58a8.mjs?v=1201-bcaef61d9e94';import{CANDIDATE as Q,ROUTE}from'./e52cdd88bafae82a1231794c77498141.mjs?v=1201-bcaef61d9e94';
 const need=(v,m)=>{if(!v)throw Error(m)};export function profileFor(id){need(Q.profiles[id],'NODE_TIME_QUALIFICATION');return Q.profiles[id];}
 export function nodeDuration(node,bpm){const q=profileFor(node.id);return(node.pool[1]-node.pool[0])*(q.fromBPM+q.toBPM)/120/bpm;}
 export function nodeElapsed(node,fraction,bpm){const q=profileFor(node.id),u=Math.max(0,Math.min(1,fraction)),N=node.pool[1]-node.pool[0];return N/(60*bpm)*(q.fromBPM*u+(q.toBPM-q.fromBPM)*(u**3-.5*u**4));}

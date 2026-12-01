@@ -1,5 +1,5 @@
-import * as base from './025ca6a473c42d2ef6f26b8e2e1f6978.mjs';
-export {profile} from './025ca6a473c42d2ef6f26b8e2e1f6978.mjs';
+import * as base from './025ca6a473c42d2ef6f26b8e2e1f6978.mjs?v=1201-bcaef61d9e94';
+export {profile} from './025ca6a473c42d2ef6f26b8e2e1f6978.mjs?v=1201-bcaef61d9e94';
 export const VERSION='middle-high-positive-handoff-time-v1.0.0';
 const bumps=(p)=>p?.timeBumps??[];
 function integral(u,b){const width=b.end-b.start,z=Math.max(0,Math.min(1,(u-b.start)/width));return width*(3*z/8-Math.sin(2*Math.PI*z)/(4*Math.PI)+Math.sin(4*Math.PI*z)/(32*Math.PI))}

@@ -1,5 +1,5 @@
-import * as base from './8b0de1426fc6fdc42c40617570f338c7.mjs';
-export {profile} from './8b0de1426fc6fdc42c40617570f338c7.mjs';
+import * as base from './8b0de1426fc6fdc42c40617570f338c7.mjs?v=1201-bcaef61d9e94';
+export {profile} from './8b0de1426fc6fdc42c40617570f338c7.mjs?v=1201-bcaef61d9e94';
 export const VERSION='middle-u130-coupled-boundary-time-v1.0.0';
 const smooth=x=>10*x**3-15*x**4+6*x**5,clamp=x=>Math.max(0,Math.min(1,x));
 function integral(u,b){const z=clamp(u/b.entryWidth),y=clamp((u-1+b.exitWidth)/b.exitWidth);return b.entryExtra*b.entryWidth*(z-2.5*z**4+3*z**5-z**6)+b.exitExtra*b.exitWidth*(2.5*y**4-3*y**5+y**6)}

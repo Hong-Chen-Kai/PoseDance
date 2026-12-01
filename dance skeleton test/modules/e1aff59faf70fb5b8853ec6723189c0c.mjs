@@ -1,6 +1,6 @@
 // 僅為既有ChunkCache在循環回返時重綁相同SHA的已驗證buffer；容量/解碼/gates不變。
-import {ChunkCache} from './fa0d02fab7f679ffb985e5a2b41521a3.mjs';
-import {chunkIndexForFrame,viewChunk} from './e455870ebb113ec863443bc5a044b02a.mjs';
+import {ChunkCache} from './fa0d02fab7f679ffb985e5a2b41521a3.mjs?v=1201-bcaef61d9e94';
+import {chunkIndexForFrame,viewChunk} from './e455870ebb113ec863443bc5a044b02a.mjs?v=1201-bcaef61d9e94';
 const key=c=>[c.sha256,c.byte_length,c.physical_start,c.physical_count].join(':');
 export class PhysicalReuseCache extends ChunkCache{
  constructor(...a){super(...a);this.physicalReuses=0;}

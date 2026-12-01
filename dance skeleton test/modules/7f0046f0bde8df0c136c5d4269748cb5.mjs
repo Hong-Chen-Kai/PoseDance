@@ -1,5 +1,5 @@
-import {endingBounds,endingCurve,endingInverse} from './d4483ab514fb399ee6d394e8a7b317be.mjs';
-import {duration as nodeDuration,rate as nodeRate} from './3d0aa4683021687c050661da4027451a.mjs';
+import {endingBounds,endingCurve,endingInverse} from './d4483ab514fb399ee6d394e8a7b317be.mjs?v=1201-bcaef61d9e94';
+import {duration as nodeDuration,rate as nodeRate} from './3d0aa4683021687c050661da4027451a.mjs?v=1201-bcaef61d9e94';
 export const VERSION='middle-native-prefix-ending-v1.0.0';
 export function endingGraph(Base){return class extends Base{
  configureEnding({enabled=false,candidates}={}){this.options.endingEnabled=enabled;this.endingCandidates=candidates;this.endingPlan=null;this.endingAttempts=0;this.checkpoints=[];this.reset();}
