@@ -1,0 +1,17 @@
+{
+  "release": "1201最終優化版",
+  "cacheVersion": "1201-final1",
+  "title": "PoseDance新骨架測試",
+  "baselineCommit": "7e688dbb0fe485fef03db64271eb8cf89ed7a773",
+  "changes": [
+    "Preserve and resume playing intent after style preparation; explicit pause wins",
+    "Mesh recovery requires continuous decoded coverage and bounded hysteresis/backoff",
+    "Existing independent Joints, async graph prefetch, tiered caches, transferables and EOF/seek control retained"
+  ],
+  "limits": [
+    "Mesh cold downloads and style preparation may take time",
+    "Slow networks may use skeleton fallback",
+    "Full1800-second realtime playback not verified"
+  ],
+  "candidateEvidenceSHA": "94c775e7c1d8a769c40f87716c852d213a33d2fe695c500d42caa8bef057b63b"
+}
