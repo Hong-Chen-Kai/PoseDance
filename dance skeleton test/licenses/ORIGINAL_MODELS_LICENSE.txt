@@ -1,0 +1,6 @@
+PoseDance S3 original human and bipedal bear model assets: CC0 1.0 Universal.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+This dedication covers the newly generated geometry, manual character rig and model skin weights only.
+It does not cover or relicense SMPL, AIST++, source motion, reference-body assets or third-party software.
+RobotExpressive is separately CC0 per the retained creator/converter README.

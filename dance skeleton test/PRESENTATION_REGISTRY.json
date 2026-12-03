@@ -1,0 +1,93 @@
+{
+  "schema": "posedance-presentation-index-v1",
+  "version": "1203-light-local-candidate",
+  "sourceFormalWebCommit": "60e6f8e019e50f4fb6c0f08993b2fce26bc280a7",
+  "renderAcceptanceStatus": "SKINNING_S4_TEN_STYLE_ACCEPTED_WITH_KNOWN_LIMITATIONS",
+  "acceptanceSHA256": "44b6c22411e0067a4cd987434ba2394d3fcac6bc01dfc14bc9da7d24336efb45",
+  "roles": [
+    "human",
+    "bear",
+    "white",
+    "skeleton"
+  ],
+  "defaultRole": "human",
+  "whiteLocalOnly": true,
+  "robotIncluded": false,
+  "publicDeployment": "PUBLIC_DEPLOYMENT_LICENSE_PENDING",
+  "styles": [
+    {
+      "style": "house",
+      "formalVersion": "3.0.0",
+      "renderSource": "S4-accepted",
+      "sourceManifestSHA": "afcea515a86fefcde7a393ed022f8402c59204d1431e52ee58ec2b01f238afa5",
+      "siteManifest": "light-animations/house.json"
+    },
+    {
+      "style": "middle",
+      "formalVersion": "3.0.0",
+      "renderSource": "S4-accepted",
+      "sourceManifestSHA": "f3b73bfce39139f41e380b5f1a700d12e6a65e8afbdf577be0f8938f30b2d877",
+      "siteManifest": "light-animations/middle.json"
+    },
+    {
+      "style": "ballet",
+      "formalVersion": "2.0.0",
+      "renderSource": "S4-fix2-full-accepted",
+      "sourceManifestSHA": "00533f56ec26eef7ce91ab96570028bc16783ae316fb7f15590374518fc9420d",
+      "siteManifest": "light-animations/ballet.json",
+      "skeletonSource": "Accepted fix2 matrix joint origins,18 independent Float32 backup chunks; no new smoothing"
+    },
+    {
+      "style": "waack",
+      "formalVersion": "3.0.0",
+      "renderSource": "S4-accepted",
+      "sourceManifestSHA": "c8775aca861802e1c0ac7425283455dfe53181195caa5ecd871aaa837d862d2a",
+      "siteManifest": "light-animations/waack.json"
+    },
+    {
+      "style": "street",
+      "formalVersion": "3.0.0",
+      "renderSource": "S4-accepted",
+      "sourceManifestSHA": "76aad8d3dc9b5dde22e6b56c707194cfaf9b6ecaa86b697f0517974ac715375a",
+      "siteManifest": "light-animations/street.json"
+    },
+    {
+      "style": "locking",
+      "formalVersion": "3.0.0",
+      "renderSource": "S4-accepted",
+      "sourceManifestSHA": "f5916f80ca8c7f13d23ea777ca6e63c9ea9b18db00cc477538919d056e71fbe4",
+      "siteManifest": "light-animations/locking.json"
+    },
+    {
+      "style": "la",
+      "formalVersion": "3.0.0",
+      "renderSource": "S4-accepted",
+      "sourceManifestSHA": "27e3e592507743a15bf78c078b89b164d891b6494f7bb17fd5825fc0c50fb17b",
+      "siteManifest": "light-animations/la.json"
+    },
+    {
+      "style": "popping",
+      "formalVersion": "4.0.0",
+      "renderSource": "S4-accepted",
+      "sourceManifestSHA": "db76cd2c8018175948c6644372ea36e0f537ae39d25bb564ae88c25eda6d1f40",
+      "siteManifest": "light-animations/popping.json"
+    },
+    {
+      "style": "krump",
+      "formalVersion": "3.0.0",
+      "renderSource": "S4-accepted",
+      "sourceManifestSHA": "9729134099a3a8c43e335330a59dd741342c94f0b1272015a819506d5fedcb5d",
+      "siteManifest": "light-animations/krump.json"
+    },
+    {
+      "style": "breaking",
+      "formalVersion": "2.0.0",
+      "renderSource": "S4-accepted",
+      "sourceManifestSHA": "ea29ce80ce321cf6a75afebfcb46870e51df56c33d18165a2e3262973298ba74",
+      "siteManifest": "light-animations/breaking.json"
+    }
+  ],
+  "webIntegrationStatus": "SKINNING_S5_WEB_INTEGRATION_TECHNICAL_CANDIDATE_VISUAL_PENDING",
+  "balletResidual": "T accepted with residual jitter; no third smoothing experiment",
+  "humanAcceptance": "S4 accepted source rendering; S5/1203 final web visual acceptance pending"
+}
