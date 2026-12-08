@@ -1,0 +1,17 @@
+{
+  "Gb8AZbpnzy4": {
+    "bpm": 124,
+    "supportedForChoreography": true,
+    "source": "posedance/song-skeletons/3ce5b2d5-1358-402b-a1aa-ab9106a5bb45/manifest.json"
+  },
+  "N5z3ZO0QfFE": {
+    "bpm": 76,
+    "supportedForChoreography": true,
+    "source": "posedance/song-skeletons/65f33c5f-9ceb-4f6c-a0b5-63318b793820/manifest.json"
+  },
+  "FXg4LXsg14s": {
+    "bpm": 136,
+    "supportedForChoreography": false,
+    "source": "posedance/song-skeletons/8402eb27-92e8-4859-9543-3b6d4e8b4002/manifest.json"
+  }
+}

@@ -1,0 +1,19 @@
+import{D,mod,smooth,axis,qm,clamp}from'./math.mjs';
+const sin=(b,p=2)=>Math.sin(2*Math.PI*b/p),env=b=>smooth(Math.min(b/1.25,(8-b)/1.25));
+export function pulse(b){const u=mod(b,1);if(u<.32)return smooth(u/.32);if(u<.40)return 1;return 1-smooth((u-.40)/.60)}
+export function transfer(b){const u=mod(b,1);return smooth(Math.min(u/.30,(1-u)/.30))}
+function supportWave(name,b){const x=mod(b,8),n=Math.floor(x),sign=name==='touch'?[-1,1,1,-1,1,-1,-1,1][n]:(n%2===0?-1:1);return sign*transfer(x)}
+export function motionGains(a){return{feet:a,pelvis:.35*a+.65*a**.8,torso:.35*a+.65*a**.7,arms:.8*a+.2*Math.sqrt(a),shoulders:.5*a+.5*a**.8}}
+const euler=(x,y,z)=>qm(axis([0,1,0],y),qm(axis([0,0,1],z),axis([1,0,0],x)));
+export function coordinate(pose,f,cfg,b,{baseline=false}={}){const a=cfg.amplitude,en=env(b),g=motionGains(a),seated=cfg.posture==='seated';let pitch=0,roll=0,yaw=0,shrug=0,protract=0,headPitch=0,headYaw=0,headRoll=0,pelvisYaw=0;
+ if(baseline){const sw=.035*a*sin(b-.1,4)*en;pose.local[0]=axis([0,1,0],.035*a*sin(b,4)*en);pose.local[1]=axis([0,0,1],sw*.55);pose.local[2]=axis([0,1,0],-.075*a*sin(b-.16,4)*en);pose.local[3]=axis([0,0,1],-sw*.45);pose.fk();return{profile:'P03-upper-rule-on-P04-seated-base',baseline:true}}
+ const name=cfg.lower,signed=f.swingSide<0?sin(b,4):(f.swingSide===0?-1:1),weight=transfer(b),raised=(cfg.upper==='raise'||cfg.upper==='wave')?.55:1;
+ if(seated){const k={seatGroove:[.042,.040,.060],seatToe:[.025,.025,.035],seatMarch:[.030,.035,.045],seatExtend:[.024,.022,.035]}[name]??[.02,.02,.03];pitch=k[0]*g.torso*pulse(b-.10)*en;roll=k[1]*g.torso*sin(b-.22,4)*en;yaw=k[2]*g.torso*(f.swingSide<0?sin(b-.15,4):signed*weight)*en;pelvisYaw=.010*g.pelvis*sin(b,4)*en;shrug=.045*g.shoulders*pulse(b-.06)*en*raised;protract=.025*g.shoulders*sin(b-.14,2)*en;headPitch=-pitch*.38;headYaw=-yaw*.30;headRoll=-roll*.42}
+ else if(name==='groove'){pitch=.065*g.torso*pulse(b-.08)*en;roll=-.025*g.torso*sin(b-.20,4)*en;yaw=.04*g.torso*sin(b-.14,2)*en;pelvisYaw=.018*g.pelvis*sin(b,2)*en;shrug=.055*g.shoulders*pulse(b-.14)*en*raised;protract=.018*g.shoulders*sin(b-.2,2)*en;headPitch=-.022*g.torso*pulse(b-.22)*en;headRoll=-roll*.35;headYaw=-yaw*.30}
+ else if(name==='touch'){pitch=.025*g.torso*pulse(b-.08)*en;roll=.065*g.torso*signed*weight*en;yaw=-.060*g.torso*supportWave(name,b-.10)*en;pelvisYaw=.020*g.pelvis*signed*weight*en;shrug=.025*g.shoulders*pulse(b-.12)*en*raised;protract=.045*g.shoulders*signed*weight*en;headPitch=-pitch*.3;headRoll=-roll*.45;headYaw=-yaw*.30}
+ else if(name==='march'||name==='lift'){const k=name==='lift'?1:.78;pitch=.045*g.torso*k*pulse(b-.08)*en;roll=.025*g.torso*signed*weight*en;yaw=-.055*g.torso*signed*weight*en;pelvisYaw=.022*g.pelvis*signed*weight*en;shrug=.022*g.shoulders*pulse(b-.14)*en*raised;protract=.045*g.shoulders*supportWave(name,b-.10)*en;headPitch=-.017*g.torso*pulse(b-.22)*en;headRoll=-roll*.4;headYaw=-yaw*.25}
+ else if(name==='sway'){roll=-.095*g.torso*sin(b-.20,4)*en;pitch=.025*g.torso*pulse(b/2-.10)*en;yaw=.055*g.torso*sin(b-.3,4)*en;pelvisYaw=.022*g.pelvis*sin(b,4)*en;shrug=.025*g.shoulders*sin(b-.15,4)*en*raised;protract=.025*g.shoulders*sin(b-.3,4)*en;headPitch=-pitch*.3;headRoll=-roll*.42;headYaw=-yaw*.28}
+ else{pitch=.012*g.torso*pulse(b-.1)*en;roll=.014*g.torso*sin(b-.2,4)*en;yaw=.02*g.torso*sin(b-.16,4)*en;shrug=.015*g.shoulders*pulse(b-.14)*en*raised;headRoll=-roll*.4}
+ pose.local[0]=axis([0,1,0],pelvisYaw);pose.local[1]=euler(pitch*.65,yaw*.30,roll*.65);pose.local[2]=euler(pitch*.35,yaw*.70,roll*.35);pose.local[3]=euler(headPitch,headYaw,headRoll);
+ // Clavicles have real local rotations; shoulders are not merely translated or scaled.
+ pose.local[15]=euler(0,protract,shrug);pose.local[20]=euler(0,protract,-shrug);pose.fk();return{profile:(seated?'seated-':'standing-')+name,baseline:false,pitch,roll,yaw,shrug,protract,headPitch,headYaw,headRoll,pelvisYaw,gains:g}}
