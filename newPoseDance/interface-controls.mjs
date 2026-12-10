@@ -1,0 +1,7 @@
+export class ThemeController{
+ constructor(stage,effects,picker){this.stages=new Set([stage]);this.effects=effects;this.picker=picker;this.mode='dark';this.change=()=>this.apply(picker.value);picker.addEventListener('change',this.change);this.apply('dark')}
+ add(stage){this.stages.add(stage);stage.setTheme(this.mode)}remove(stage){this.stages.delete(stage)}
+ apply(mode){if(!['dark','light'].includes(mode))throw Error('未知主題');this.mode=mode;this.picker.value=mode;document.documentElement.dataset.theme=mode;for(const s of this.stages)s.setTheme(mode);this.effects.ring.material.color.set(mode==='dark'?0x91b5df:0x478f85)}
+ dispose(){this.picker.removeEventListener('change',this.change);this.stages.clear()}
+}
+export function attachTransport(footer,button){let collapsed=false,active=false;function place(){button.style.bottom=(collapsed?12:footer.getBoundingClientRect().height+16)+'px'}function sync(){footer.hidden=!active||collapsed;button.hidden=!active;button.textContent=collapsed?'⌃':'⌄';button.setAttribute('aria-expanded',String(!collapsed));button.setAttribute('aria-label',collapsed?'展開音樂控制欄':'隱藏音樂控制欄');place()}function toggle(){collapsed=!collapsed;sync()}const observer=new ResizeObserver(place);observer.observe(footer);button.addEventListener('click',toggle);return{activate(){active=true;sync()},inspect:()=>({collapsed,active,footerHidden:footer.hidden}),dispose(){observer.disconnect();button.removeEventListener('click',toggle)}}}
